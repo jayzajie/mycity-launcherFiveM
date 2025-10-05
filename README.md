@@ -9,6 +9,9 @@ Launcher desktop untuk server FiveM Roleplay dengan tema neon futuristik dan tem
 - **UI Compact 1200x600**: Window fixed-size, tanpa border standar Windows, dengan tombol minimize dan close kustom.
 - **Pengumuman & Info Server**: Bar berita dan footer berisi IP, uptime, serta last restart.
 
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/e10fd3f4-2811-4bb1-ac34-ec3a1ed14252" />
+
+
 ## Persyaratan
 - Windows 10/11
 - .NET 8 SDK atau runtime
