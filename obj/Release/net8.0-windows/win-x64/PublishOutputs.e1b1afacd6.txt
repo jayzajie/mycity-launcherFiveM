@@ -1,0 +1,2 @@
+D:\MyCityLauncher\bin\Release\net8.0-windows\win-x64\publish\MyCityLauncher.pdb
+D:\MyCityLauncher\bin\Release\net8.0-windows\win-x64\publish\MyCityLauncher.exe

@@ -1,0 +1,356 @@
+﻿<Window x:Class="MyCityLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="MyCity Roleplay Launcher"
+        Width="1200"
+        Height="600"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        FontFamily="{StaticResource AppFontFamily}">
+    <Window.Resources>
+        <!-- Primary call-to-action button style with neon hover animation. -->
+        <Style x:Key="PrimaryActionButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource JoinButtonForegroundBrush}" />
+            <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}" />
+            <Setter Property="FontSize" Value="28" />
+            <Setter Property="Padding" Value="24,12" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border x:Name="BackgroundBorder"
+                                    CornerRadius="{StaticResource ButtonCornerRadius}"
+                                    Background="{DynamicResource JoinButtonBackgroundBrush}"
+                                    Effect="{DynamicResource PrimaryGlowShadow}"
+                                    RenderTransformOrigin="0.5,0.5">
+                                <Border.RenderTransform>
+                                    <ScaleTransform x:Name="ButtonScale" ScaleX="1" ScaleY="1" />
+                                </Border.RenderTransform>
+                            </Border>
+                            <Border x:Name="HoverOverlay"
+                                    CornerRadius="{StaticResource ButtonCornerRadius}"
+                                    Background="#40FFFFFF"
+                                    Opacity="0" />
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <EventTrigger RoutedEvent="MouseEnter">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay"
+                                                         Storyboard.TargetProperty="Opacity"
+                                                         To="0.25"
+                                                         Duration="0:0:0.2" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                            <EventTrigger RoutedEvent="MouseLeave">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverOverlay"
+                                                         Storyboard.TargetProperty="Opacity"
+                                                         To="0"
+                                                         Duration="0:0:0.2" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Secondary button style used for utility actions and theme toggle. -->
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryButtonForegroundBrush}" />
+            <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Padding" Value="18,10" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border x:Name="SecondaryBackground"
+                                    CornerRadius="{StaticResource ButtonCornerRadius}"
+                                    Background="{DynamicResource SecondaryButtonBackgroundBrush}"
+                                    Effect="{DynamicResource SecondaryGlowShadow}"
+                                    RenderTransformOrigin="0.5,0.5">
+                                <Border.RenderTransform>
+                                    <ScaleTransform x:Name="SecondaryScale" ScaleX="1" ScaleY="1" />
+                                </Border.RenderTransform>
+                            </Border>
+                            <Border x:Name="SecondaryHover"
+                                    CornerRadius="{StaticResource ButtonCornerRadius}"
+                                    Background="#30FFFFFF"
+                                    Opacity="0" />
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <EventTrigger RoutedEvent="MouseEnter">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="SecondaryHover"
+                                                         Storyboard.TargetProperty="Opacity"
+                                                         To="0.2"
+                                                         Duration="0:0:0.2" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                            <EventTrigger RoutedEvent="MouseLeave">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="SecondaryHover"
+                                                         Storyboard.TargetProperty="Opacity"
+                                                         To="0"
+                                                         Duration="0:0:0.2" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Window chrome button style for minimize and close controls. -->
+        <Style x:Key="ChromeButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource ChromeButtonForegroundBrush}" />
+            <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ChromeBorder"
+                                CornerRadius="{StaticResource ChromeButtonCornerRadius}"
+                                Background="Transparent">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ChromeBorder" Property="Background" Value="{DynamicResource ChromeButtonHoverBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- Root grid handles window dragging and hosts the decorative chrome. -->
+    <Grid x:Name="RootGrid" MouseLeftButtonDown="RootGrid_MouseLeftButtonDown">
+        <Border x:Name="WindowChromeBorder"
+                Margin="12"
+                CornerRadius="24"
+                BorderBrush="{DynamicResource CardBorderBrush}"
+                BorderThickness="{StaticResource CardBorderThickness}"
+                Background="{DynamicResource WindowBackgroundBrush}">
+            <Border CornerRadius="{StaticResource CardCornerRadius}"
+                    Margin="18"
+                    Background="{DynamicResource OverlayPanelBackgroundBrush}">
+                <Grid x:Name="ContentGrid" Margin="36">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Header with logo, title, and version label. -->
+                    <Grid Grid.Row="0" Margin="0,0,0,24">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0"
+                                Width="90"
+                                Height="90"
+                                CornerRadius="45"
+                                BorderBrush="{DynamicResource CardBorderBrush}"
+                                BorderThickness="2">
+                            <Border.Background>
+                                <ImageBrush ImageSource="pack://application:,,,/Assets/logo.png" Stretch="UniformToFill" />
+                            </Border.Background>
+                        </Border>
+
+                        <TextBlock Grid.Column="1"
+                                   VerticalAlignment="Center"
+                                   Margin="24,0"
+                                   Text="MyCity Roleplay Launcher"
+                                   FontFamily="{StaticResource AppFontFamily}"
+                                   FontSize="36"
+                                   Foreground="{DynamicResource PrimaryTextBrush}">
+                            <TextBlock.Effect>
+                                <DropShadowEffect Color="#FF00BCD4" BlurRadius="20" ShadowDepth="0" Opacity="0.6" />
+                            </TextBlock.Effect>
+                        </TextBlock>
+
+                        <TextBlock Grid.Column="2"
+                                   VerticalAlignment="Center"
+                                   Text="v1.0.0"
+                                   FontSize="18"
+                                   FontFamily="{StaticResource AppFontFamily}"
+                                   Foreground="{DynamicResource SecondaryTextBrush}" />
+                    </Grid>
+
+                    <!-- Server status strip showing player count and ping. -->
+                    <Border Grid.Row="1"
+                            Padding="24,12"
+                            Background="#40000000"
+                            CornerRadius="20">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0"
+                                       x:Name="PlayerCountText"
+                                       Text="Players: 248/1200"
+                                       FontSize="20"
+                                       FontFamily="{StaticResource AppFontFamily}"
+                                       Foreground="{DynamicResource PrimaryTextBrush}" />
+
+                            <Rectangle Grid.Column="1"
+                                       Width="1"
+                                       Margin="40,0"
+                                       Fill="{DynamicResource SubtleSeparatorBrush}" />
+
+                            <TextBlock Grid.Column="2"
+                                       x:Name="PingText"
+                                       Text="Ping: 56 ms"
+                                       FontSize="20"
+                                       FontFamily="{StaticResource AppFontFamily}"
+                                       Foreground="{DynamicResource HighlightTextBrush}"
+                                       HorizontalAlignment="Right" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Central action area hosting join and utility buttons. -->
+                    <StackPanel Grid.Row="2"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                Margin="0,40,0,40">
+                        <Button Content="JOIN SERVER NOW"
+                                Width="400"
+                                Height="70"
+                                Margin="0,0,0,24"
+                                Style="{StaticResource PrimaryActionButtonStyle}"
+                                Click="JoinServer_Click" />
+
+                        <UniformGrid Columns="3" Rows="1" HorizontalAlignment="Center" Margin="0">
+                            <Button Content="Clear Cache"
+                                    Margin="8,0"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Click="ClearCache_Click" />
+                            <Button x:Name="RefreshStatusButton" Content="Refresh Status"
+                                    Margin="8,0"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Click="RefreshStatus_Click" />
+                            <Button Content="Join Discord"
+                                    Margin="8,0"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Click="JoinDiscord_Click" />
+                        </UniformGrid>
+                    </StackPanel>
+
+                    <!-- Announcement bar for the latest news. -->
+                    <Border Grid.Row="3"
+                            Margin="0,0,0,24"
+                            Padding="16,10"
+                            Background="{DynamicResource AnnouncementBackgroundBrush}"
+                            CornerRadius="14">
+                        <ScrollViewer VerticalScrollBarVisibility="Hidden"
+                                      HorizontalScrollBarVisibility="Disabled">
+                            <TextBlock Text="[NEWS] Server maintenance tonight at 10 PM. Stay tuned for new features!"
+                                       FontFamily="{StaticResource AppFontFamily}"
+                                       Foreground="{DynamicResource AnnouncementForegroundBrush}"
+                                       TextWrapping="Wrap" />
+                        </ScrollViewer>
+                    </Border>
+
+                    <!-- Footer telemetry information for quick reference. -->
+                    <Grid Grid.Row="4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0"
+                                   Text="IP: play.mycity.gg"
+                                   Margin="0,0,40,0"
+                                   FontSize="14"
+                                   FontFamily="{StaticResource AppFontFamily}"
+                                   Foreground="{DynamicResource FooterForegroundBrush}" />
+                        <TextBlock Grid.Column="1"
+                                   Text="Uptime: 12h 34m"
+                                   Margin="0,0,40,0"
+                                   FontSize="14"
+                                   FontFamily="{StaticResource AppFontFamily}"
+                                   Foreground="{DynamicResource FooterForegroundBrush}" />
+                        <TextBlock Grid.Column="2"
+                                   Text="Last restart: 2h ago"
+                                   FontSize="14"
+                                   FontFamily="{StaticResource AppFontFamily}"
+                                   Foreground="{DynamicResource FooterForegroundBrush}" />
+                    </Grid>
+                </Grid>
+            </Border>
+        </Border>
+
+        <!-- Window chrome buttons for minimizing and closing the launcher. -->
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Margin="0,16,30,0">
+            <Button Content="_"
+                    Width="40"
+                    Height="32"
+                    Style="{StaticResource ChromeButtonStyle}"
+                    Click="MinimizeButton_Click" />
+            <Button Content="✕"
+                    Width="40"
+                    Height="32"
+                    Style="{StaticResource ChromeButtonStyle}"
+                    Click="CloseButton_Click" />
+        </StackPanel>
+
+        <!-- Theme switcher button anchored bottom-right for quick toggling. -->
+        <Button Content="Switch Theme"
+                Width="160"
+                Height="42"
+                Style="{StaticResource SecondaryButtonStyle}"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Margin="0,0,40,30"
+                Click="SwitchTheme_Click" />
+    </Grid>
+</Window>
+
+
+
+
+
+
+
+

@@ -1,0 +1,57 @@
+﻿<!-- Resource dictionary for the clean Modern Tech theme. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Subtle gradient background evoking modern glass UI. -->
+    <LinearGradientBrush x:Key="WindowBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FFE0F2FF" Offset="0" />
+        <GradientStop Color="#FF9FB4C9" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Soft card background and neutral accents. -->
+    <SolidColorBrush x:Key="OverlayPanelBackgroundBrush" Color="#CCFFFFFF" />
+    <SolidColorBrush x:Key="CardBorderBrush" Color="#2290A4B8" />
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#FF1F2933" />
+    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#FF3D4C5E" />
+    <SolidColorBrush x:Key="MutedTextBrush" Color="#FF5F6F82" />
+    <SolidColorBrush x:Key="HighlightTextBrush" Color="#FF1565C0" />
+    <SolidColorBrush x:Key="SubtleSeparatorBrush" Color="#208FA4B4" />
+
+    <!-- Primary button uses glossy gradient. -->
+    <LinearGradientBrush x:Key="JoinButtonBackgroundBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FF64B5F6" Offset="0" />
+        <GradientStop Color="#FF1E88E5" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="JoinButtonHoverBackgroundBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FF90CAF9" Offset="0" />
+        <GradientStop Color="#FF42A5F5" Offset="1" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="JoinButtonForegroundBrush" Color="#FFFFFFFF" />
+
+    <!-- Secondary button palette with gentle contrast. -->
+    <SolidColorBrush x:Key="SecondaryButtonBackgroundBrush" Color="#E6FFFFFF" />
+    <SolidColorBrush x:Key="SecondaryButtonHoverBrush" Color="#FFF1F7FF" />
+    <SolidColorBrush x:Key="SecondaryButtonForegroundBrush" Color="#FF1F2933" />
+
+    <!-- Announcement and footer coloring matches tech aesthetic. -->
+    <SolidColorBrush x:Key="AnnouncementBackgroundBrush" Color="#99FFFFFF" />
+    <SolidColorBrush x:Key="AnnouncementForegroundBrush" Color="#FF1F4870" />
+    <SolidColorBrush x:Key="FooterForegroundBrush" Color="#FF3D4C5E" />
+
+    <!-- Window chrome buttons tone down to match the minimalist theme. -->
+    <SolidColorBrush x:Key="ChromeButtonForegroundBrush" Color="#FF1F2933" />
+    <SolidColorBrush x:Key="ChromeButtonHoverBrush" Color="#331E88E5" />
+
+    <!-- Shadow effect reduced to keep the UI crisp. -->
+    <DropShadowEffect x:Key="PrimaryGlowShadow"
+                      Color="#00000000"
+                      BlurRadius="0"
+                      Direction="0"
+                      ShadowDepth="0"
+                      Opacity="0" />
+    <DropShadowEffect x:Key="SecondaryGlowShadow"
+                      Color="#33000000"
+                      BlurRadius="8"
+                      Direction="0"
+                      ShadowDepth="0"
+                      Opacity="0.35" />
+</ResourceDictionary>
